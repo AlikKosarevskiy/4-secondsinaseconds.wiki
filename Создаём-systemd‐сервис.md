@@ -1,4 +1,6 @@
 sudo nano /etc/systemd/system/reaction-game.service
+sudo nano /etc/systemd/system/gamepi.service
+
 
 
 [Unit]
@@ -22,3 +24,28 @@ Environment=SDL_NOMOUSE=1
 
 [Install]
 WantedBy=multi-user.target
+------------------------------------------------------
+Another service
+____________________________________________________
+
+[Unit]
+Description=GamePi Reaction Game
+After=network.target graphical.target
+Wants=graphical.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/game/gamepi/7.py
+WorkingDirectory=/home/game/gamepi
+StandardOutput=inherit
+StandardError=inherit
+Restart=always
+User=root
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/game/.Xauthority
+
+[Install]
+WantedBy=graphical.target
+
+
+
