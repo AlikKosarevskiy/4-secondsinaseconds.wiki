@@ -40,4 +40,16 @@ sleep 30 можно увеличить, если программа старту
 
 Если хочешь, я могу написать готовый полный файл autostart для твоего пользователя, который сразу подхватит все, включая ленту ws2812 и pygame на дисплее.
 
-Хочешь, чтобы я это сделал?
+Для автозапуска через LXDE autostart, sudo без пароля можно настроить:
+
+sudo visudo
+
+
+Добавить строку:
+
+game ALL=(ALL) NOPASSWD: /usr/bin/python3 /home/game/gamepi/7.py
+
+
+Тогда в launcher.sh можно просто:
+
+sudo /usr/bin/python3 /home/game/gamepi/7.py
